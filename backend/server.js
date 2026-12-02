@@ -11,29 +11,29 @@ const labTestRoute = require("./routes/labTestRoutes");
 const pharmacyRoute = require("./routes/pharmacyRoutes");
 const bookRoute = require("./routes/bookRoutes");
 const nearestRoute = require("./routes/nearestRoutes");
-const { addNotificationClient, removeNotificationClient } = require("./utils/notifications");
+const notificationRoute = require("./routes/notificationRoutes");
+const feedbackRoute = require("./routes/feedbackRoutes");
 
 const app = express();
+const mongoUri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/healthcare";
 
 app.use(cors());
 app.use(express.json());
 
-app.get("/api/notifications", (req, res) => {
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
-  res.setHeader("Connection", "keep-alive");
-  res.flushHeaders?.();
-
-  addNotificationClient(res);
-  res.write(`event: connected\ndata: ${JSON.stringify({ message: "Realtime notifications connected" })}\n\n`);
-
-  req.on("close", () => removeNotificationClient(res));
-});
-
 mongoose
-  .connect("mongodb://127.0.0.1:27017/healthcare")
+  .connect(mongoUri, { serverSelectionTimeoutMS: 5000 })
   .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+  .catch((err) => {
+    console.error("MongoDB connection error:", err.message);
+    console.error("Start MongoDB locally or set MONGO_URI to a reachable database instance.");
+  });
+
+app.get("/health", (req, res) => {
+  res.json({
+    status: "ok",
+    mongo: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  });
+});
 
 app.use("/api", userRoutes);
 app.use("/api", contactRoute);
@@ -45,7 +45,8 @@ app.use("/api", labTestRoute);
 app.use("/api", pharmacyRoute);
 app.use("/api", bookRoute);
 app.use("/api", nearestRoute);
-
+app.use("/api", notificationRoute);
+app.use("/api", feedbackRoute);
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
