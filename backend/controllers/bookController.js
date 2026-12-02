@@ -11,8 +11,7 @@ const createAppointment = async (req, res) => {
       });
     }
 
-    const ticketNumber = `TKT-${Date.now().toString().slice(-6)}`;
-
+    const ticketNumber = `TKT-${Date.now()}`;
     const booking = new Book({
       name,
       appointmentDate,
