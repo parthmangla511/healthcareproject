@@ -1,0 +1,134 @@
+/* Navbar Icons Styling */
+
+#navbar ul li a.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+}
+
+#navbar ul li a.nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.nav-icon {
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: inherit;
+}
+
+#navbar ul li a:hover .nav-icon {
+  transform: scale(1.15);
+  filter: brightness(1.2);
+}
+
+/* Icon color animation on hover */
+#navbar ul li:hover .nav-icon {
+  color: #00d4ff;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #navbar ul li a.nav-link {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .nav-icon {
+    font-size: 16px;
+  }
+
+  #navbar ul li a.nav-link span {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  #navbar ul li a.nav-link {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .nav-icon {
+    font-size: 14px;
+  }
+
+  #navbar ul li a.nav-link span {
+    display: none;
+  }
+
+  /* Show only icons on mobile */
+  #navbar ul li a.nav-link .nav-icon {
+    margin: 0;
+  }
+}
+
+/* Additional hover effects */
+#navbar ul li a.nav-link {
+  position: relative;
+}
+
+#navbar ul li a.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #0099cc);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+#navbar ul li a.nav-link:hover::after {
+  width: 80%;
+}
+
+/* Icon-specific colors */
+.nav-icon.home {
+  color: #ff6b6b;
+}
+
+.nav-icon.services {
+  color: #4ecdc4;
+}
+
+.nav-icon.clients {
+  color: #45b7d1;
+}
+
+.nav-icon.contact {
+  color: #f7b731;
+}
+
+.nav-icon.reviews {
+  color: #5f27cd;
+}
+
+.nav-icon.location {
+  color: #ff5252;
+}
+
+.nav-icon.login {
+  color: #26de81;
+}
+
+.nav-icon.signup {
+  color: #ee5a6f;
+}
+
+/* Active state styling */
+#navbar ul li a.nav-link.active {
+  color: #00d4ff;
+}
+
+#navbar ul li a.nav-link.active .nav-icon {
+  color: #00d4ff;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.8);
+  transform: scale(1.2);
+}
